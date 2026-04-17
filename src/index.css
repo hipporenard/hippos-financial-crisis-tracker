@@ -8,14 +8,14 @@
 }
 
 body {
-  background-color: #000;
-  color: #fff;
+  background-color: #FFF5F8;
+  color: #1A0A10;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
   overscroll-behavior: none;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1) opacity(0.4);
+  filter: opacity(0.4);
 }
 
 input[type="number"]::-webkit-inner-spin-button,

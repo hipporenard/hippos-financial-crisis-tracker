@@ -30,10 +30,10 @@ export function SubscriptionForm({ onSubmit, onSuccess }: Props) {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!name.trim()) { setError('Please enter a subscription name.'); return }
-    if (!category.trim()) { setError('Please enter a custom category name.'); return }
-    if (!price || isNaN(priceNum) || priceNum <= 0) { setError('Please enter a valid price.'); return }
-    if (!startDate) { setError('Please select a start date.'); return }
+    if (!name.trim()) { setError('Please enter a subscription name. 🌸'); return }
+    if (!category.trim()) { setError('Please enter a custom category name. 💕'); return }
+    if (!price || isNaN(priceNum) || priceNum <= 0) { setError('Please enter a valid price. 💸'); return }
+    if (!startDate) { setError('Please select a start date. 📅'); return }
     setError('')
     onSubmit({ name: name.trim(), category, billingPeriod, price: priceNum, startDate })
     onSuccess()
@@ -41,61 +41,61 @@ export function SubscriptionForm({ onSubmit, onSuccess }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="px-4 pt-6 pb-4">
-      <h1 className="text-2xl font-bold text-white mb-6">Add Subscription</h1>
+      <h1 className="text-2xl font-bold text-[#1A0A10] mb-1">Add Subscription ✨</h1>
+      <p className="text-[#B5788A] text-sm mb-6">Track a new subscription 💕</p>
 
       {/* Live preview card */}
       <div
         className="rounded-2xl p-4 mb-6 flex items-center gap-3 transition-all duration-200"
-        style={{ backgroundColor: `${color}25`, border: `1px solid ${color}40` }}
+        style={{ backgroundColor: `${color}18`, border: `1.5px solid ${color}35` }}
       >
         <div
           className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
-          style={{ backgroundColor: `${color}33` }}
+          style={{ backgroundColor: `${color}28` }}
         >
           {icon}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="font-semibold text-white text-base truncate">
+          <div className="font-semibold text-[#1A0A10] text-base truncate">
             {name || 'Subscription name'}
           </div>
-          <div className="text-sm mt-0.5" style={{ color }}>
-            {category} · {previewPrice} / {BILLING_PERIOD_LABELS[billingPeriod]}
+          <div className="text-sm mt-0.5 font-medium" style={{ color }}>
+            {category || 'Category'} · {previewPrice} / {BILLING_PERIOD_LABELS[billingPeriod]}
           </div>
         </div>
       </div>
 
       {/* Name */}
       <div className="mb-4">
-        <label className="text-xs text-[#8E8E93] uppercase tracking-wider block mb-2 px-1">Name</label>
+        <label className="text-xs text-[#B5788A] uppercase tracking-wider block mb-2 px-1">Name</label>
         <input
           type="text"
           value={name}
           onChange={e => setName(e.target.value)}
           placeholder="e.g. Netflix, Spotify..."
-          className="w-full bg-[#1C1C1E] text-white placeholder-[#3A3A3C] rounded-xl px-4 py-3 text-base outline-none focus:ring-1 focus:ring-[#0A84FF] transition-all"
+          className="w-full text-[#1A0A10] placeholder-[#C9A0B0] rounded-xl px-4 py-3 text-base outline-none transition-all"
+          style={{ backgroundColor: '#fff', border: '1px solid #FACCDA' }}
         />
       </div>
 
       {/* Category */}
       <div className="mb-4">
-        <label className="text-xs text-[#8E8E93] uppercase tracking-wider block mb-2 px-1">Category</label>
+        <label className="text-xs text-[#B5788A] uppercase tracking-wider block mb-2 px-1">Category</label>
         <CategorySelect value={category} onChange={setCategory} />
       </div>
 
       {/* Billing period */}
       <div className="mb-4">
-        <label className="text-xs text-[#8E8E93] uppercase tracking-wider block mb-2 px-1">Billing Period</label>
+        <label className="text-xs text-[#B5788A] uppercase tracking-wider block mb-2 px-1">Billing Period</label>
         <BillingPeriodPicker value={billingPeriod} onChange={setBillingPeriod} />
       </div>
 
       {/* Price + Start date */}
       <div className="grid grid-cols-2 gap-3 mb-4">
         <div>
-          <label className="text-xs text-[#8E8E93] uppercase tracking-wider block mb-2 px-1">
-            Price (€)
-          </label>
+          <label className="text-xs text-[#B5788A] uppercase tracking-wider block mb-2 px-1">Price (€)</label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8E8E93] text-base">€</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#B5788A] text-base">€</span>
             <input
               type="number"
               value={price}
@@ -103,36 +103,35 @@ export function SubscriptionForm({ onSubmit, onSuccess }: Props) {
               placeholder="0.00"
               step="0.01"
               min="0"
-              className="w-full bg-[#1C1C1E] text-white placeholder-[#3A3A3C] rounded-xl pl-8 pr-4 py-3 text-base outline-none focus:ring-1 focus:ring-[#0A84FF] transition-all"
+              className="w-full text-[#1A0A10] placeholder-[#C9A0B0] rounded-xl pl-8 pr-4 py-3 text-base outline-none transition-all"
+              style={{ backgroundColor: '#fff', border: '1px solid #FACCDA' }}
             />
           </div>
         </div>
         <div>
-          <label className="text-xs text-[#8E8E93] uppercase tracking-wider block mb-2 px-1">
-            Start Date
-          </label>
+          <label className="text-xs text-[#B5788A] uppercase tracking-wider block mb-2 px-1">Start Date</label>
           <input
             type="date"
             value={startDate}
             onChange={e => setStartDate(e.target.value)}
-            className="w-full bg-[#1C1C1E] text-white rounded-xl px-4 py-3 text-base outline-none focus:ring-1 focus:ring-[#0A84FF] transition-all"
+            className="w-full text-[#1A0A10] rounded-xl px-4 py-3 text-base outline-none transition-all"
+            style={{ backgroundColor: '#fff', border: '1px solid #FACCDA' }}
           />
         </div>
       </div>
 
-      {/* Error */}
       {error && (
-        <div className="mb-4 px-4 py-3 bg-[#FF3B3020] text-[#FF3B30] rounded-xl text-sm">
+        <div className="mb-4 px-4 py-3 rounded-xl text-sm" style={{ backgroundColor: '#FF3B3015', color: '#FF3B30' }}>
           {error}
         </div>
       )}
 
-      {/* Submit */}
       <button
         type="submit"
-        className="w-full bg-[#0A84FF] text-white font-semibold py-3.5 rounded-xl text-base transition-opacity active:opacity-70"
+        className="w-full text-white font-semibold py-3.5 rounded-xl text-base transition-opacity active:opacity-70"
+        style={{ background: 'linear-gradient(135deg, #E63678 0%, #FF8FAB 100%)' }}
       >
-        Add Subscription
+        Add Subscription 💕
       </button>
     </form>
   )

@@ -23,16 +23,18 @@ export function ChartTab({ subscriptions, onGoToAdd }: Props) {
   if (subscriptions.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-24 px-8 text-center">
-        <div className="text-6xl mb-4">📊</div>
-        <h2 className="text-xl font-semibold text-white mb-2">No data yet</h2>
-        <p className="text-[#8E8E93] text-sm mb-8 leading-relaxed">
-          Add subscriptions to see your spending chart.
+        <div className="text-6xl mb-2">📊</div>
+        <div className="text-4xl mb-4">💕</div>
+        <h2 className="text-xl font-semibold text-[#1A0A10] mb-2">No data yet!</h2>
+        <p className="text-[#B5788A] text-sm mb-8 leading-relaxed">
+          Add subscriptions to see your spending chart 🌸
         </p>
         <button
           onClick={onGoToAdd}
-          className="bg-[#0A84FF] text-white font-semibold px-6 py-3 rounded-xl transition-opacity active:opacity-70"
+          className="text-white font-semibold px-6 py-3 rounded-xl transition-opacity active:opacity-70"
+          style={{ background: 'linear-gradient(135deg, #E63678 0%, #FF8FAB 100%)' }}
         >
-          Add Subscription
+          Add Subscription ✨
         </button>
       </div>
     )
@@ -47,16 +49,19 @@ export function ChartTab({ subscriptions, onGoToAdd }: Props) {
 
   return (
     <div className="px-4 pt-6 pb-4">
-      <h1 className="text-2xl font-bold text-white mb-1">Burn Chart</h1>
-      <p className="text-[#8E8E93] text-sm mb-6">Your subscription spending over time</p>
+      <h1 className="text-2xl font-bold text-[#1A0A10] mb-1">Burn Chart 📊</h1>
+      <p className="text-[#B5788A] text-sm mb-6">Your subscription spending over time 💸</p>
 
       {/* Summary */}
-      <div className="bg-[#1C1C1E] rounded-2xl p-4 mb-4">
-        <div className="text-xs text-[#8E8E93] uppercase tracking-wider mb-1">
-          Total {viewLabel}
+      <div
+        className="rounded-2xl p-4 mb-4"
+        style={{ background: 'linear-gradient(135deg, #E63678 0%, #FF8FAB 100%)' }}
+      >
+        <div className="text-xs text-white/80 uppercase tracking-wider mb-1">
+          💕 Total {viewLabel}
         </div>
         <div className="text-3xl font-bold text-white">{formatCurrency(viewTotal)}</div>
-        <div className="text-sm text-[#8E8E93] mt-1">{subscriptions.length} active subscriptions</div>
+        <div className="text-sm text-white/70 mt-1">{subscriptions.length} active subscriptions ✨</div>
       </div>
 
       {/* Toggle */}
@@ -65,7 +70,7 @@ export function ChartTab({ subscriptions, onGoToAdd }: Props) {
       </div>
 
       {/* Chart */}
-      <div className="bg-[#1C1C1E] rounded-2xl p-4">
+      <div className="rounded-2xl p-4" style={{ backgroundColor: '#fff', border: '1px solid #FACCDA' }}>
         <BurnChart chartData={chartData} activeCategories={activeCategories} />
         <ChartLegend categories={activeCategories} />
       </div>

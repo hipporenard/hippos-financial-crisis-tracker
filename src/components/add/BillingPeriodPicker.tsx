@@ -8,7 +8,7 @@ interface Props {
 
 export function BillingPeriodPicker({ value, onChange }: Props) {
   return (
-    <div className="flex gap-1 bg-[#2C2C2E] rounded-xl p-1">
+    <div className="flex gap-1 rounded-xl p-1" style={{ backgroundColor: '#FEE8F0' }}>
       {BILLING_PERIODS.map(period => (
         <button
           key={period}
@@ -16,8 +16,8 @@ export function BillingPeriodPicker({ value, onChange }: Props) {
           onClick={() => onChange(period)}
           className="flex-1 py-1.5 rounded-lg text-xs font-medium transition-all"
           style={{
-            backgroundColor: value === period ? '#0A84FF' : 'transparent',
-            color: value === period ? '#fff' : '#8E8E93',
+            backgroundColor: value === period ? '#E63678' : 'transparent',
+            color: value === period ? '#fff' : '#B5788A',
           }}
         >
           {period}

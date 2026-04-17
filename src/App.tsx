@@ -11,7 +11,7 @@ export default function App() {
   const { subscriptions, addSubscription, deleteSubscription } = useSubscriptions()
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-[#FFF5F8] text-[#1A0A10]">
       <main className="pb-24 min-h-screen">
         {activeTab === 'overview' && (
           <OverviewTab

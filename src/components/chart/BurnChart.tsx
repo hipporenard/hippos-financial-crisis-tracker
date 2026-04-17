@@ -25,22 +25,22 @@ function CustomTooltip({ active, payload, label }: {
   const total = payload.reduce((sum, p) => sum + (p.value || 0), 0)
 
   return (
-    <div className="bg-[#2C2C2E] rounded-xl p-3 shadow-xl min-w-[160px]">
-      <div className="text-xs text-[#8E8E93] mb-2">{label}</div>
+    <div className="rounded-xl p-3 shadow-lg min-w-[160px]" style={{ backgroundColor: '#fff', border: '1px solid #FACCDA' }}>
+      <div className="text-xs text-[#B5788A] mb-2">{label}</div>
       {[...payload].reverse().map(p => p.value > 0 && (
         <div key={p.name} className="flex items-center justify-between gap-3 text-xs mb-1">
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 rounded-full" style={{ backgroundColor: p.color }} />
-            <span className="text-[#8E8E93]">{p.name}</span>
+            <span className="text-[#B5788A]">{p.name}</span>
           </div>
-          <span className="text-white font-medium">
+          <span className="text-[#1A0A10] font-medium">
             {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(p.value)}
           </span>
         </div>
       ))}
-      <div className="border-t border-[#38383A] mt-2 pt-2 flex justify-between text-xs">
-        <span className="text-[#8E8E93]">Total</span>
-        <span className="text-white font-semibold">
+      <div className="mt-2 pt-2 flex justify-between text-xs" style={{ borderTop: '1px solid #FACCDA' }}>
+        <span className="text-[#B5788A]">Total</span>
+        <span className="text-[#E63678] font-semibold">
           {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(total)}
         </span>
       </div>
@@ -63,22 +63,22 @@ export function BurnChart({ chartData, activeCategories }: Props) {
             )
           })}
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#2C2C2E" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#FACCDA" vertical={false} />
         <XAxis
           dataKey="date"
-          tick={{ fill: '#8E8E93', fontSize: 11 }}
+          tick={{ fill: '#B5788A', fontSize: 11 }}
           axisLine={false}
           tickLine={false}
           interval="preserveStartEnd"
         />
         <YAxis
-          tick={{ fill: '#8E8E93', fontSize: 11 }}
+          tick={{ fill: '#B5788A', fontSize: 11 }}
           axisLine={false}
           tickLine={false}
           tickFormatter={v => `€${v}`}
           width={48}
         />
-        <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#38383A', strokeWidth: 1 }} />
+        <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#FACCDA', strokeWidth: 1 }} />
         {activeCategories.map(cat => {
           const color = getCategoryColor(cat)
           return (

@@ -18,7 +18,6 @@ export function CategorySelect({ value, onChange }: Props) {
   }, [isCustom])
 
   function handleCustomClick() {
-    // Switch to custom mode with empty string so user types from scratch
     onChange(isPredefined(value) ? '' : value)
     setTimeout(() => inputRef.current?.focus(), 50)
   }
@@ -36,36 +35,35 @@ export function CategorySelect({ value, onChange }: Props) {
               onClick={() => onChange(cat)}
               className="flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl text-center transition-all active:scale-95"
               style={{
-                backgroundColor: selected ? `${color}33` : '#2C2C2E',
+                backgroundColor: selected ? `${color}25` : '#FEE8F0',
                 border: `1.5px solid ${selected ? color : 'transparent'}`,
               }}
             >
               <span className="text-xl">{getCategoryIcon(cat)}</span>
-              <span className="text-xs font-medium leading-tight" style={{ color: selected ? color : '#8E8E93' }}>
+              <span className="text-xs font-medium leading-tight" style={{ color: selected ? color : '#B5788A' }}>
                 {cat}
               </span>
             </button>
           )
         })}
 
-        {/* Custom category tile */}
+        {/* Custom tile */}
         <button
           type="button"
           onClick={handleCustomClick}
           className="flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl text-center transition-all active:scale-95"
           style={{
-            backgroundColor: isCustom ? '#ffffff22' : '#2C2C2E',
-            border: `1.5px solid ${isCustom ? '#fff' : 'transparent'}`,
+            backgroundColor: isCustom ? '#E6367825' : '#FEE8F0',
+            border: `1.5px solid ${isCustom ? '#E63678' : 'transparent'}`,
           }}
         >
           <span className="text-xl">✏️</span>
-          <span className="text-xs font-medium leading-tight" style={{ color: isCustom ? '#fff' : '#8E8E93' }}>
+          <span className="text-xs font-medium leading-tight" style={{ color: isCustom ? '#E63678' : '#B5788A' }}>
             Custom
           </span>
         </button>
       </div>
 
-      {/* Custom name input — shown when custom is selected */}
       {isCustom && (
         <div className="mt-3 relative">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-lg">
@@ -78,9 +76,10 @@ export function CategorySelect({ value, onChange }: Props) {
             onChange={e => onChange(e.target.value)}
             placeholder="e.g. Travel, Health, Pets..."
             maxLength={32}
-            className="w-full bg-[#1C1C1E] text-white placeholder-[#3A3A3C] rounded-xl pl-10 pr-4 py-3 text-base outline-none focus:ring-1 transition-all"
+            className="w-full text-[#1A0A10] placeholder-[#C9A0B0] rounded-xl pl-10 pr-4 py-3 text-base outline-none transition-all"
             style={{
-              border: `1px solid ${value ? `${getCategoryColor(value)}66` : '#3A3A3C'}`,
+              backgroundColor: '#FEF5F8',
+              border: `1px solid ${value ? `${getCategoryColor(value)}66` : '#FACCDA'}`,
             }}
           />
         </div>
